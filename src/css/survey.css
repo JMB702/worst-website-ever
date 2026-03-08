@@ -1,0 +1,462 @@
+body {
+  background: #f5f5f5;
+  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+#survey-container {
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  padding: 40px;
+  position: relative;
+  overflow: visible;
+  transition: transform 0.8s ease-in-out;
+}
+
+#survey-header {
+  margin-bottom: 30px;
+}
+
+#survey-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+#question-counter {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 15px;
+}
+
+/* Progress bar - deceptively clean */
+#survey-progress {
+  width: 100%;
+  height: 6px;
+  background: #e8e8e8;
+  border-radius: 3px;
+  overflow: visible;
+}
+
+#survey-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #8BC34A);
+  border-radius: 3px;
+  transition: width 0.8s ease-in-out;
+  width: 0%;
+}
+
+/* Question area */
+#question-area {
+  min-height: 200px;
+  margin-bottom: 30px;
+}
+
+.question-text {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Radio buttons - intentionally tiny */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.radio-option:hover {
+  background: #f8f8f8;
+}
+
+.radio-option input[type="radio"] {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #4CAF50;
+  /* Make it tiny */
+  transform: scale(0.7);
+  margin: 0;
+}
+
+.radio-option label {
+  font-size: 0.95rem;
+  color: #444;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Checkbox options */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.checkbox-option input[type="checkbox"] {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transform: scale(0.8);
+}
+
+/* Text input for survey */
+.survey-text-input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.survey-text-input:focus {
+  border-color: #4CAF50;
+}
+
+/* Hacker theme — nearly invisible text, tap question to reveal */
+#question-area.theme-hacker .question-text,
+#question-area.theme-hacker .radio-option label,
+#question-area.theme-hacker .survey-text-input,
+#question-area.theme-hacker .checkbox-option label {
+  color: #272727;
+  transition: color 0.2s;
+}
+
+#question-area.theme-hacker .radio-option,
+#question-area.theme-hacker .checkbox-option {
+  border-color: #272727;
+}
+
+#question-area.theme-hacker .survey-text-input {
+  background: #1a1a1a;
+  border-color: #272727;
+}
+
+#question-area.theme-hacker.revealed .question-text,
+#question-area.theme-hacker.revealed .radio-option label,
+#question-area.theme-hacker.revealed .survey-text-input,
+#question-area.theme-hacker.revealed .checkbox-option label {
+  color: #00ff41;
+}
+
+#question-area.theme-hacker.revealed .radio-option,
+#question-area.theme-hacker.revealed .checkbox-option {
+  border-color: #00ff41;
+}
+
+#question-area.theme-hacker.revealed .survey-text-input {
+  border-color: #00ff41;
+  color: #00ff41;
+}
+
+/* Action buttons */
+#survey-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#next-btn {
+  padding: 10px 30px;
+  font-size: 1rem;
+  font-weight: 500;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+#next-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#next-btn:not(:disabled):hover {
+  background: #43A047;
+}
+
+#skip-btn {
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  background: transparent;
+  color: #888;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+#skip-btn:hover {
+  color: #555;
+  border-color: #bbb;
+}
+
+/* Toast notification */
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  z-index: 1000;
+  animation: toastIn 0.3s ease-out;
+  max-width: 90%;
+  text-align: center;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Crash overlay - blue screen */
+#crash-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.crash-screen {
+  width: 100%;
+  height: 100%;
+  background: #0078D7;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.crash-screen h1 {
+  font-size: 8rem;
+  font-weight: 200;
+  margin-bottom: 20px;
+}
+
+.crash-screen .crash-title {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.crash-screen .crash-detail {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.crash-screen .crash-code {
+  font-size: 0.85rem;
+  opacity: 0.6;
+  margin-bottom: 30px;
+  font-family: 'Courier New', monospace;
+}
+
+#crash-reload {
+  padding: 12px 30px;
+  font-size: 1rem;
+  background: white;
+  color: #0078D7;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+#crash-reload:hover {
+  background: #e8e8e8;
+}
+
+/* Account deleted screen */
+#deleted-screen {
+  text-align: center;
+  padding: 20px 0;
+}
+
+#deleted-screen h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.deleted-processing {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.deleted-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #4CAF50;
+  border-radius: 50%;
+  margin: 0 auto;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.deleted-results {
+  text-align: left;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  border: 1px solid #eee;
+}
+
+.deleted-results p {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.deleted-incorrect {
+  color: #f44336 !important;
+  font-weight: bold;
+}
+
+.deleted-penalty {
+  color: #ff9800 !important;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.deleted-verdict {
+  margin-bottom: 25px;
+  padding: 20px;
+  background: #fff3e0;
+  border: 1px solid #ff9800;
+  border-radius: 8px;
+}
+
+.deleted-fail {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f44336;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.deleted-verdict p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.deleted-consequence {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #ffebee;
+  border: 1px solid #f44336;
+  border-radius: 8px;
+}
+
+.deleted-consequence p {
+  font-size: 0.9rem;
+  color: #c62828;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.deleted-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+#start-over-btn {
+  padding: 14px 40px;
+  font-size: 1rem;
+  font-weight: 500;
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 100%;
+  max-width: 320px;
+}
+
+#start-over-btn:hover {
+  background: #d32f2f;
+}
+
+#see-results-btn {
+  padding: 12px 30px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: transparent;
+  color: #555;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  width: 100%;
+  max-width: 320px;
+}
+
+#see-results-btn:hover {
+  color: #333;
+  border-color: #bbb;
+  background: #f5f5f5;
+}

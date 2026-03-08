@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Other Robots Answered</title>
+  <link rel="stylesheet" href="/src/css/global.css" />
+  <link rel="stylesheet" href="/src/css/results.css" />
+</head>
+<body>
+  <div id="results-container">
+    <div id="results-header">
+      <h1>How Other Robots Answered</h1>
+      <p id="total-respondents"></p>
+    </div>
+
+    <div id="results-loading">
+      <div class="results-spinner"></div>
+      <p>Compiling robot responses...</p>
+    </div>
+
+    <div id="results-content" class="hidden"></div>
+
+    <div id="results-empty" class="hidden">
+      <p>No responses yet. You're the first robot to complete the survey!</p>
+      <p>Come back later to see how others answered.</p>
+    </div>
+
+    <div id="results-footer">
+      <button id="back-btn">Back to Start</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/results.js"></script>
+</body>
+</html>

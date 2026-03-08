@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONGRATULATIONS</title>
+  <link rel="stylesheet" href="/src/css/global.css" />
+  <link rel="stylesheet" href="/src/css/congratulations.css" />
+  <!-- captcha widget styles are embedded in congratulations.css -->
+</head>
+<body>
+  <div id="congrats-container">
+    <h1 id="congrats-title">CONGRATULATIONS, SURVIVOR.</h1>
+
+    <div id="stats">
+      <p>You have successfully navigated:</p>
+      <ul>
+        <li>4+ CAPTCHAs (to prove you're definitely a robot)</li>
+        <li>A registration form that actively fought you</li>
+        <li>42 questions in a "5-question" survey</li>
+      </ul>
+    </div>
+
+    <p id="achievement-text">You are officially the most patient person on the internet.</p>
+
+    <div id="certificate-section">
+      <a href="/certificate.pdf" download id="certificate-link">Download Your Certificate of Achievement</a>
+    </div>
+
+    <div id="logout-section">
+      <button id="logout-btn">Log Out</button>
+      <div id="logout-captcha" class="hidden"></div>
+      <p id="logout-message" class="hidden"></p>
+    </div>
+  </div>
+  <script type="module" src="/src/js/congratulations.js"></script>
+</body>
+</html>

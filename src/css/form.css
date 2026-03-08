@@ -1,0 +1,414 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+body {
+  background: #ff00ff;
+  color: #ffff00;
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  min-height: 100vh;
+}
+
+/* Scrolling banner */
+#top-banner {
+  background: #ff0000;
+  color: #ffff00;
+  font-size: 1.3rem;
+  font-weight: bold;
+  padding: 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  border-bottom: 4px dashed #00ffff;
+}
+
+#form-container {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 30px;
+  background: linear-gradient(135deg, #0000ff, #ff00ff, #00ff00);
+  border: 5px solid #ffff00;
+  border-radius: 0px; /* intentionally not rounded */
+  box-shadow: 10px 10px 0px #ff0000, -5px -5px 0px #00ffff;
+}
+
+h1 {
+  font-size: 2.2rem;
+  text-align: center;
+  color: #ffff00;
+  text-shadow: 3px 3px #ff0000, -2px -2px #00ff00;
+  margin-bottom: 5px;
+  transform: rotate(-1deg);
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 25px;
+  background: #ff0000;
+  padding: 5px;
+  transform: rotate(0.5deg);
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #ffff00;
+  margin-bottom: 5px;
+  text-shadow: 1px 1px #000;
+}
+
+label.tilted {
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+
+label.tilted-other {
+  transform: rotate(2deg);
+  display: inline-block;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 3px solid #00ffff;
+  background: #ffffcc;
+  color: #333;
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  outline: none;
+  transition: background-color 0.3s;
+}
+
+input:focus {
+  border-color: #ff0000;
+  background: #ffffff;
+}
+
+input.cleared {
+  background-color: #ffcccc !important;
+  transition: background-color 0.3s;
+}
+
+/* Select dropdowns */
+select {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 3px solid #00ffff;
+  background: #ffffcc;
+  color: #333;
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  cursor: pointer;
+}
+
+/* Date of birth container */
+#dob-container {
+  display: flex;
+  gap: 10px;
+}
+
+#dob-container select {
+  flex: 1;
+}
+
+.dob-error {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: #ffff00;
+  color: #ff0000;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border: 2px solid #ff0000;
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Password requirements - contradictory */
+#password-requirements {
+  margin-top: 8px;
+  padding: 10px;
+  background: #330033;
+  border: 2px dashed #ff0000;
+}
+
+#password-requirements .req {
+  font-size: 0.85rem;
+  color: #ff6666;
+  margin: 3px 0;
+  padding-left: 18px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+#password-requirements .req::before {
+  content: '✗';
+  position: absolute;
+  left: 0;
+  color: #ff0000;
+  transition: color 0.3s;
+}
+
+#password-requirements .req.met {
+  color: #66ff66;
+  text-decoration: line-through;
+}
+
+#password-requirements .req.met::before {
+  content: '✓';
+  color: #00ff00;
+}
+
+.req-round-new {
+  animation: reqSlideIn 0.5s ease-out;
+  border-top: 1px dashed #ff6666;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+@keyframes reqSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Email match error */
+.error {
+  color: #ff0000;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  display: block;
+  background: #ffff00;
+  padding: 3px 8px;
+  display: inline-block;
+}
+
+/* Custom color dropdown */
+#color-dropdown-container {
+  position: relative;
+}
+
+.dropdown-display {
+  padding: 10px 12px;
+  background: #ffffcc;
+  border: 3px solid #00ffff;
+  cursor: pointer;
+  font-size: 1rem;
+  user-select: none;
+}
+
+.dropdown-display::after {
+  content: ' ▼';
+  float: right;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #ffffcc;
+  border: 3px solid #00ffff;
+  border-top: none;
+  z-index: 100;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.dropdown-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.1s, transform 0.2s;
+  user-select: none;
+}
+
+.dropdown-item:hover {
+  background: #ffccff;
+}
+
+/* Terms & conditions */
+.terms-group {
+  margin-top: 25px;
+  padding: 15px;
+  background: #330033;
+  border: 2px solid #ff0000;
+}
+
+.terms-group label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.terms-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Submit button area */
+#submit-area {
+  text-align: center;
+  margin-top: 30px;
+  min-height: 80px;
+  position: relative;
+}
+
+#submit-btn {
+  padding: 15px 40px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  background: #00ff00;
+  color: #000;
+  border: 4px solid #006600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: left 0.2s ease-out, top 0.2s ease-out, transform 0.2s;
+  user-select: none;
+}
+
+#submit-btn:hover {
+  background: #33ff33;
+}
+
+#submit-btn.surrendered {
+  animation: shake 0.5s ease-in-out;
+  background: #ffaa00;
+  border-color: #885500;
+}
+
+/* Timeout modal */
+#timeout-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: timeoutFadeIn 0.3s ease-out;
+}
+
+#timeout-overlay.timeout-fade-out {
+  animation: timeoutFadeOut 0.4s ease-in forwards;
+}
+
+@keyframes timeoutFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes timeoutFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+#timeout-modal {
+  background: #ffffcc;
+  border: 5px solid #ff0000;
+  padding: 35px 30px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 8px 8px 0 #ff00ff, -4px -4px 0 #00ffff;
+}
+
+#timeout-modal h2 {
+  color: #ff0000;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px #ffaa00;
+  animation: shake 0.5s ease-in-out;
+}
+
+.timeout-detail {
+  color: #333;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.timeout-detail strong {
+  color: #ff0000;
+}
+
+.timeout-sub {
+  color: #666;
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+#timeout-excuse-section {
+  margin: 20px 0;
+  text-align: left;
+}
+
+#timeout-excuse-section p {
+  color: #333;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+#timeout-excuse {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.85rem;
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  border: 2px solid #ff00ff;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+}
+
+#timeout-continue {
+  margin-top: 15px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  font-weight: bold;
+  background: #00ff00;
+  color: #000;
+  border: 3px solid #006600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#timeout-continue:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#timeout-continue:not(:disabled):hover {
+  background: #33ff33;
+}

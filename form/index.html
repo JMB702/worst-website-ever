@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANDATORY REGISTRATION</title>
+  <link rel="stylesheet" href="/src/css/global.css" />
+  <link rel="stylesheet" href="/src/css/form.css" />
+</head>
+<body>
+  <marquee id="top-banner" behavior="scroll" direction="left" scrollamount="5">
+    *** REGISTRATION IS MANDATORY *** ALL FIELDS REQUIRED *** NO EXCEPTIONS *** REGISTRATION IS MANDATORY *** ALL FIELDS REQUIRED ***
+  </marquee>
+
+  <div id="form-container">
+    <h1>Robot Registration Form</h1>
+    <p class="subtitle">Please fill out ALL fields accurately. Your cooperation is mandatory.</p>
+
+    <form id="registration-form" novalidate>
+      <div class="form-group">
+        <label for="confirmEmail">Confirm Email Address</label>
+        <input type="text" id="confirmEmail" name="confirmEmail" placeholder="Re-type your email exactly" required />
+        <span id="email-match-error" class="error hidden">Emails don't match!</span>
+      </div>
+
+      <div class="form-group">
+        <label for="dob">Date of Birth</label>
+        <div id="dob-container">
+          <select id="dob-month" name="dobMonth"></select>
+          <select id="dob-day" name="dobDay"></select>
+          <select id="dob-year" name="dobYear"></select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="favoriteColor">Favorite Color</label>
+        <div id="color-dropdown-container"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" name="firstName" placeholder="Enter first name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="lastName" class="tilted">Last Name</label>
+        <input type="text" id="lastName" name="lastName" placeholder="Enter last name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Choose a password" required />
+        <div id="password-requirements"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone" class="tilted-other">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required />
+      </div>
+
+      <div class="form-group">
+        <label for="securityAnswer">Security Answer</label>
+        <input type="text" id="securityAnswer" name="securityAnswer" placeholder="Your answer" required />
+      </div>
+
+      <div class="form-group">
+        <label for="securityQuestion">Security Question</label>
+        <select id="securityQuestion" name="securityQuestion">
+          <option value="">-- Select a security question --</option>
+          <option value="swallow">What is the airspeed velocity of an unladen swallow?</option>
+          <option value="lawyer">What was the name of your first imaginary friend's lawyer?</option>
+          <option value="sandwich">If you were a sandwich, what would your autobiography be titled?</option>
+          <option value="color">What is your mother's maiden color?</option>
+          <option value="dream">Describe your most recent dream using only consonants</option>
+        </select>
+      </div>
+
+      <div class="form-group terms-group">
+        <label>
+          <input type="checkbox" id="terms" name="terms" required />
+          I agree to the Terms & Conditions (which I definitely read all 47 pages of)
+        </label>
+      </div>
+
+      <div id="submit-area">
+        <button type="submit" id="submit-btn">Submit Registration</button>
+      </div>
+    </form>
+  </div>
+  <script type="module" src="/src/js/form-hell.js"></script>
+</body>
+</html>

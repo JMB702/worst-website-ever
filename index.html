@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROBOT VERIFICATION PORTAL</title>
+  <link rel="stylesheet" href="/src/css/global.css" />
+  <link rel="stylesheet" href="/src/css/captcha.css" />
+  <!-- No more hCaptcha - we built our own robot CAPTCHAs -->
+</head>
+<body>
+  <div id="terminal-container">
+    <div id="terminal-header">
+      <span class="blink">_</span> ROBOT REGISTRATION PORTAL v2.0.77
+    </div>
+    <div id="terminal-output"></div>
+    <div id="captcha-area"></div>
+    <div id="progress-container"></div>
+    <div id="access-granted" class="hidden">
+      <pre id="access-ascii"></pre>
+      <p id="access-message"></p>
+    </div>
+  </div>
+  <div id="scanlines"></div>
+  <script type="module" src="/src/js/captcha-gauntlet.js"></script>
+</body>
+</html>

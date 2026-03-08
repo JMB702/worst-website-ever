@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Survey - Just 5 Questions!</title>
+  <link rel="stylesheet" href="/src/css/global.css" />
+  <link rel="stylesheet" href="/src/css/survey.css" />
+</head>
+<body>
+  <div id="survey-container">
+    <div id="survey-header">
+      <h1>Quick Feedback Survey</h1>
+      <p id="question-counter">Question 1 of 5</p>
+      <div id="survey-progress">
+        <div id="survey-progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="question-area">
+      <!-- Questions rendered dynamically -->
+    </div>
+
+    <div id="survey-actions">
+      <button id="next-btn" disabled>Next</button>
+      <button id="skip-btn">Skip</button>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <div id="crash-overlay" class="hidden">
+    <div class="crash-screen">
+      <h1>:(</h1>
+      <p class="crash-title">Something went wrong.</p>
+      <p class="crash-detail">Your survey progress could not be saved.</p>
+      <p class="crash-code">Error code: 0xDEADBEEF</p>
+      <button id="crash-reload">Reload Page</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/endless-survey.js"></script>
+</body>
+</html>
