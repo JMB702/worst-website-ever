@@ -1,9 +1,10 @@
 /**
  * Seeds 10 realistic survey sessions with varied, human-like responses.
+ * Inserts directly into the database (no server needed).
  * Run: node scripts/seed-data.js
  */
 
-const API = process.env.API_URL || 'http://localhost:3001';
+import { insertMany, getTotalSessions } from '../server/db.js';
 
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
@@ -176,28 +177,23 @@ function buildSession() {
   return { sessionId, responses };
 }
 
-// ---- Submit sessions ----
+// ---- Insert sessions directly into DB ----
 
-async function main() {
-  const count = 10;
-  console.log(`Seeding ${count} survey sessions...`);
+const count = 10;
+console.log(`Seeding ${count} survey sessions...`);
 
-  for (let i = 0; i < count; i++) {
-    const session = buildSession();
-    const res = await fetch(`${API}/api/responses`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(session),
-    });
-    const data = await res.json();
-    console.log(`  Session ${i + 1}: ${data.saved} responses saved`);
-  }
-
-  // Check total
-  const results = await fetch(`${API}/api/results`);
-  const data = await results.json();
-  console.log(`\nDone! Total sessions now: ${data.totalSessions}`);
-  console.log(`Total questions tracked: ${data.questions.length}`);
+for (let i = 0; i < count; i++) {
+  const session = buildSession();
+  insertMany(session.responses.map(r => ({
+    sessionId: session.sessionId,
+    question: r.question,
+    answer: r.answer,
+    type: r.type,
+    order: r.order,
+    options: r.options || null,
+  })));
+  console.log(`  Session ${i + 1}: ${session.responses.length} responses saved`);
 }
 
-main().catch(console.error);
+const total = getTotalSessions.get().count;
+console.log(`\nDone! Total sessions now: ${total}`);
